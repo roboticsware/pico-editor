@@ -17,6 +17,7 @@
     "connect": "피코 연결",
     "disconnect": "연결 해제",
     "run": "실행 (REPL)",
+    "play_game": "게임 시작",
     "stop": "중지",
     "upload": "main.py 업로드",
     "uploading": "업로드 중...",

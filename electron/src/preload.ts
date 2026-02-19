@@ -24,7 +24,11 @@ contextBridge.exposeInMainWorld('FileOps', {
 });
 
 contextBridge.exposeInMainWorld('ElectronBLE', {
-    onDeviceList: (callback: (devices: any[]) => void) => ipcRenderer.on('ble-device-list', (_event, devices) => callback(devices)),
     selectDevice: (deviceId: string) => ipcRenderer.send('ble-device-selected', deviceId),
     removeListener: () => ipcRenderer.removeAllListeners('ble-device-list'),
+});
+
+contextBridge.exposeInMainWorld('electronAPI', { // Matching the name used in serialStore
+    runPygame: (args: { code: string }) => ipcRenderer.invoke('run-pygame', args),
+    stopPygame: () => ipcRenderer.invoke('stop-pygame'),
 });

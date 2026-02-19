@@ -7,6 +7,7 @@ import type { ConnectionType } from '@/utils/connection/ConnectionManager';
 import { useLogStore } from './logStore';
 import i18n from '@/i18n';
 import { toastController } from '@ionic/vue';
+import { useModeStore } from './modeStore';
 
 export const useSerialStore = defineStore('serial', () => {
   const { t } = i18n.global;
@@ -227,7 +228,46 @@ export const useSerialStore = defineStore('serial', () => {
   }
 
   async function run(code: string) {
-    if (!isConnected.value) return;
+    // Check Mode
+    const modeStore = useModeStore();
+
+    // Connection check (skip for pygame as it can run without pico - though controller won't work)
+    if (modeStore.currentMode !== 'pygame' && !isConnected.value) return;
+    if (modeStore.currentMode === 'pygame') {
+      if (isConnected.value && connectionType.value !== 'serial') {
+        // Pygame Zero mode currently only supports USB Serial for controller
+        toastController.create({
+          message: t('editor.pygame_usb_only'), // Ensure this key exists or use custom text
+          duration: 3000, color: 'warning'
+        }).then(t => t.present());
+        return;
+      }
+
+      // Pygame Zero Flow
+      try {
+        if (isConnected.value) {
+          await serial.disconnect(); // Disconnect WebSerial so Python can access it
+        }
+
+        console.log("Starting Pygame Zero (Auto-detect port)...");
+
+        // Prepend Pico init code
+        // We use the helper library 'pico_controller' which we copy in the main process
+        const fullCode = "from pico_controller import pico\n" + code;
+
+        if ((window as any).electronAPI) {
+          await (window as any).electronAPI.runPygame({ code: fullCode });
+          isRunning.value = true;
+        } else {
+          console.error("Electron API not found");
+        }
+
+      } catch (e) {
+        console.error("Pygame Run Error", e);
+        isRunning.value = false;
+      }
+      return;
+    }
 
     if (connectionType.value === 'serial' || connectionType.value === 'wifi') {
       await checkAndInstallLibraries(code);
@@ -238,6 +278,18 @@ export const useSerialStore = defineStore('serial', () => {
   }
 
   async function stop() {
+    const modeStore = useModeStore();
+    if (modeStore.currentMode === 'pygame') {
+      if ((window as any).electronAPI) {
+        await (window as any).electronAPI.stopPygame();
+      }
+      isRunning.value = false;
+      // Reconnect logic needed?
+      // The main process should signal "Process Exited", and then we reconnect.
+      // We need a listener for that.
+      return;
+    }
+
     if (!isConnected.value) return;
     await serial.write('\x03'); // Ctrl+C
     await new Promise(r => setTimeout(r, 50));

@@ -536,7 +536,7 @@ async function handleUpload() {
       <ion-button 
         @click="handleRunToggle" 
         :color="serialStore.isRunning ? 'warning' : 'success'"
-        :disabled="!serialStore.isConnected || serialStore.isUploading || serialStore.isInstallingLibrary"
+        :disabled="(modeStore.currentMode !== 'pygame' && !serialStore.isConnected) || serialStore.isUploading || serialStore.isInstallingLibrary"
         class="run-btn"
       >
         <div v-if="serialStore.isInstallingLibrary" class="custom-spinner">
@@ -548,7 +548,7 @@ async function handleUpload() {
             </svg>
         </div>
         <ion-icon v-else slot="start" :icon="serialStore.isRunning ? square : play"></ion-icon>
-        <span class="ion-hide-lg-down">{{ serialStore.isInstallingLibrary ? `${serialStore.libraryInstallProgress}%` : (serialStore.isRunning ? $t('navbar.stop') : $t('navbar.run')) }}</span>
+        <span class="ion-hide-lg-down">{{ serialStore.isInstallingLibrary ? `${serialStore.libraryInstallProgress}%` : (serialStore.isRunning ? $t('navbar.stop') : (modeStore.currentMode === 'pygame' ? $t('navbar.play_game') : $t('navbar.run'))) }}</span>
       </ion-button>
 
       <ion-button 

@@ -35,6 +35,7 @@
     "electron:publish": "dotenv -- npm run electron:build && cd electron && dotenv -- npm run dist",
     "electron:open": "npx cap open electron",
     "electron:debug": "electron . --remote-debugging-port=9222",
+    "electron:build-runner": "python -m PyInstaller --clean --noconfirm --onefile --noconsole --name=pgzrunner --distpath electron/assets/bin --workpath .pyinstaller_work --specpath .pyinstaller_spec electron/assets/python/game_runner.py",
     "electron:make:mac": "npm run electron:build && cd electron && npm run build:mac",
     "electron:make:win": "npm run electron:build && cd electron && npm run build:win",
     "electron:make:linux": "npm run electron:build && cd electron && npm run build:linux",

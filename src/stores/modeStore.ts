@@ -2,12 +2,24 @@ import { ref, computed } from 'vue';
 import { defineStore } from 'pinia';
 import { AVAILABLE_MODES, type CodingMode } from '@/constants/modes';
 
+import { Capacitor } from '@capacitor/core';
+
 export const useModeStore = defineStore('mode', () => {
   // 로컬스토리지에서 초기값 불러오기
   const savedMode = localStorage.getItem('coding_mode') as CodingMode;
   const currentMode = ref<CodingMode | null>(
     localStorage.getItem('coding_mode') as CodingMode || null
   );
+
+  const isElectron = Capacitor.getPlatform() === 'electron';
+
+  // Platform Filtering
+  const availableModes = computed(() => {
+    return AVAILABLE_MODES.filter(mode => {
+      if (mode.isElectronOnly && !isElectron) return false;
+      return true;
+    });
+  });
 
   // 현재 모드의 전체 디테일 정보 반환
   const currentModeDetail = computed(() =>
@@ -32,5 +44,5 @@ export const useModeStore = defineStore('mode', () => {
     localStorage.setItem('difficulty_mode', diff);
   };
 
-  return { currentMode, currentModeDetail, allModes: AVAILABLE_MODES, setMode, difficulty, setDifficulty };
+  return { currentMode, currentModeDetail, allModes: availableModes, setMode, difficulty, setDifficulty };
 });

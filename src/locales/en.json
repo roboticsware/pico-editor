@@ -17,6 +17,7 @@
     "connect": "Connect Pico",
     "disconnect": "Disconnect",
     "run": "Run (REPL)",
+    "play_game": "Play Game",
     "stop": "Stop",
     "upload": "Upload as main.py",
     "uploading": "Uploading...",

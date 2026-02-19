@@ -42,3 +42,13 @@ android/build
 android/local.properties
 android/.idea
 android/app/build
+
+# PyInstaller / Python Build
+build/
+.pyinstaller_config/
+.pyinstaller_spec/
+.pyinstaller_work/
+*.spec
+tmp-cache/
+electron/assets/bin/pgzrunner.app/
+# Note: electron/assets/bin/pgzrunner is kept as it's the bundled executable

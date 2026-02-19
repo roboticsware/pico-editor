@@ -10,6 +10,16 @@
     "capacitor.config.*",
     "app/**/*"
   ],
+  "extraResources": [
+    {
+      "from": "assets/bin/pgzrunner",
+      "to": "bin/pgzrunner"
+    },
+    {
+      "from": "assets/pico_controller.py",
+      "to": "assets/pico_controller.py"
+    }
+  ],
   "nsis": {
     "allowElevation": true,
     "oneClick": false,
@@ -25,7 +35,9 @@
       }
     ],
     "icon": "assets/appIcon.ico",
-    "publish": ["github"]
+    "publish": [
+      "github"
+    ]
   },
   "mac": {
     "category": "public.app-category.education",
@@ -41,11 +53,11 @@
     "category": "Education"
   },
   "publish": [
-      {
-        "provider": "github",
-        "owner": "roboticsware",
-        "repo": "pico-editor",
-        "releaseType": "release"
-      }
-    ]
+    {
+      "provider": "github",
+      "owner": "roboticsware",
+      "repo": "pico-editor",
+      "releaseType": "release"
+    }
+  ]
 }

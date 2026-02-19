@@ -1,0 +1,87 @@
+{
+    "kind": "category",
+    "name": "PGZ_GAME",
+    "colour": "#e67e22",
+    "contents": [
+        {
+            "kind": "label",
+            "text": "Events"
+        },
+        {
+            "kind": "block",
+            "type": "pgz_on_draw"
+        },
+        {
+            "kind": "block",
+            "type": "pgz_on_update"
+        },
+        {
+            "kind": "label",
+            "text": "Screen"
+        },
+        {
+            "kind": "block",
+            "type": "pgz_screen_fill",
+            "inputs": {
+                "COLOR": {
+                    "shadow": {
+                        "type": "textinline",
+                        "fields": {
+                            "text": "(128, 0, 0)"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "kind": "block",
+            "type": "pgz_screen_draw_text",
+            "inputs": {
+                "TEXT": {
+                    "shadow": {
+                        "type": "textinline",
+                        "fields": {
+                            "text": "Hello World"
+                        }
+                    }
+                },
+                "POS": {
+                    "shadow": {
+                        "type": "textinline",
+                        "fields": {
+                            "text": "(50, 50)"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "kind": "label",
+            "text": "Actor"
+        },
+        {
+            "kind": "block",
+            "type": "pgz_actor"
+        },
+        {
+            "kind": "block",
+            "type": "pgz_actor_draw"
+        },
+        {
+            "kind": "block",
+            "type": "pgz_actor_pos"
+        },
+        {
+            "kind": "label",
+            "text": "Pico Controller"
+        },
+        {
+            "kind": "block",
+            "type": "pgz_pico_is_pressed"
+        },
+        {
+            "kind": "block",
+            "type": "pgz_pico_read_analog"
+        }
+    ]
+}

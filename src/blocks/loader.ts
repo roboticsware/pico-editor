@@ -42,6 +42,10 @@ export async function loadModeBlocks(modeId: string | null) {
         const { picoLedModule } = await import(`./${modeId}/pico_led/index.ts`);
         modules.push(picoLedModule);
         break;
+      case 'pygame':
+        const { pygameModule } = await import(`./${modeId}/game/index.ts`);
+        modules.push(pygameModule);
+        break;
       default:
         console.warn(`Unknown modeId: ${modeId}`);
         return null;

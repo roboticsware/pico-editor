@@ -6,7 +6,7 @@ import raufImg from '@/assets/modes/rauf.png';
 import rpipicoIcon from '@/assets/modes/rpipico-icon.png';
 import rpipicoImg from '@/assets/modes/rpipico.png';
 
-export type CodingMode = 'socopico' | 'rauf' | 'rpipico';
+export type CodingMode = 'socopico' | 'rauf' | 'rpipico' | 'pygame';
 
 export interface ModeDetail {
   id: CodingMode;
@@ -14,6 +14,7 @@ export interface ModeDetail {
   icon: string;
   image: string;
   description: string;
+  isElectronOnly?: boolean;
 }
 
 export const AVAILABLE_MODES: ModeDetail[] = [
@@ -37,5 +38,13 @@ export const AVAILABLE_MODES: ModeDetail[] = [
     icon: rpipicoIcon,
     image: rpipicoImg,
     description: 'Control Raspberry Pi Pico GPIO'
+  },
+  {
+    id: 'pygame',
+    name: 'Pygame Zero',
+    icon: rpipicoIcon, // TODO: Replace with pygame icon
+    image: rpipicoImg, // TODO: Replace with pygame image
+    description: 'Create Games with Pygame Zero (PC Only)',
+    isElectronOnly: true
   }
 ];

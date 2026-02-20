@@ -57,7 +57,8 @@
     "disconnectedFromDevice": "Disconnected from Device",
     "android_wifi_error_guide": "WiFi connection failed.\nIf basic wifi setting is not correct, connection will be failed.\n\nSolution:\nRun 'Basic Library Install & Wireless Setup' on PC to complete wifi setting, then retry.",
     "wifi_ssid_mismatch": "Current Wi-Fi ({ssid}) does not start with 'pico-'. Attempt connection anyway?",
-    "wifi_off_guide": "Wi-Fi is off or not connected. Please enable Wi-Fi in settings and connect to the Pico network. Go to Settings?"
+    "wifi_off_guide": "Wi-Fi is off or not connected. Please enable Wi-Fi in settings and connect to the Pico network. Go to Settings?",
+    "pygame_usb_only": "Pygame Zero mode currently only supports Pico connection via USB Serial."
   },
   "terminal": {
     "letsStartCoding": "🚀 Let's start coding!",

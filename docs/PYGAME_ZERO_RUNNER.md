@@ -16,12 +16,17 @@ To allow the Electron application to run Pygame Zero games without requiring the
 - `PyInstaller`
 
 ## How to build the runner (Manual)
-Run the following command from the project root:
+Run the following command from the project root to clean old artifacts and build the runner:
 
 ```bash
+# Clean first (optional but recommended for fresh builds)
+npm run electron:clean-runner
+
+# Build the runner
 npm run electron:build-runner
 ```
 
+The `electron:build-runner` script is configured to automatically run `electron:clean-runner` before building.
 This will generate (or update) the `pgzrunner` executable in `electron/assets/bin/`.
 
 ## File Structure

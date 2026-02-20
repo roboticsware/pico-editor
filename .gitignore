@@ -48,7 +48,9 @@ build/
 .pyinstaller_config/
 .pyinstaller_spec/
 .pyinstaller_work/
+.build_work*/
+.build_spec*/
 *.spec
 tmp-cache/
-electron/assets/bin/pgzrunner.app/
-# Note: electron/assets/bin/pgzrunner is kept as it's the bundled executable
+electron/assets/bin/pgzrunner/_internal/
+# Note: electron/assets/bin/pgzrunner is kept as it's the bundled executable folder

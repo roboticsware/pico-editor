@@ -31,4 +31,10 @@ contextBridge.exposeInMainWorld('ElectronBLE', {
 contextBridge.exposeInMainWorld('electronAPI', { // Matching the name used in serialStore
     runPygame: (args: { code: string }) => ipcRenderer.invoke('run-pygame', args),
     stopPygame: () => ipcRenderer.invoke('stop-pygame'),
+    onPygameLog: (callback: (data: string) => void) => {
+        ipcRenderer.on('pygame-log', (_event, data) => callback(data));
+    },
+    onPygameClose: (callback: (code: number) => void) => {
+        ipcRenderer.on('pygame-close', (_event, code) => callback(code));
+    }
 });

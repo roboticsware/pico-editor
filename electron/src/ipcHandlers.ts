@@ -88,33 +88,46 @@ export function registerIpcHandlers() {
         runnerPath = path.join(__dirname, '../../assets/bin/pgzrunner');
       }
 
-      console.log('Using runner:', runnerPath);
-
-      // Verify runner exists (optional but good for debugging)
-      if (!fs.existsSync(runnerPath)) {
-        console.error("Runner not found at:", runnerPath);
-        throw new Error(`Runner executable not found at ${runnerPath}`);
+      // If it's a directory (onedir build), look for the executable inside it
+      if (fs.existsSync(runnerPath) && fs.lstatSync(runnerPath).isDirectory()) {
+        // On Mac, executable name matches folder name usually
+        const exePath = path.join(runnerPath, 'pgzrunner');
+        if (fs.existsSync(exePath)) {
+          runnerPath = exePath;
+        }
       }
 
+      console.log('Spawning runner:', runnerPath);
+      console.log('Script path:', filePath);
+      console.log('Directory:', path.dirname(filePath));
+
       // Spawn the bundled executable
-      // Arguments: just the script path
       pygameProcess = spawn(runnerPath, [filePath], {
         cwd: path.dirname(filePath),
-        env: { ...process.env } // Inherit env
+        env: { ...process.env, PYTHONUNBUFFERED: '1' }
       });
 
       pygameProcess.stdout.on('data', (data: any) => {
-        console.log(`[Pygame]: ${data}`);
+        const decoded = data.toString();
+        console.log(`[Pygame STDOUT]: ${decoded}`);
+        event.sender.send('pygame-log', decoded);
       });
 
       pygameProcess.stderr.on('data', (data: any) => {
-        console.error(`[Pygame Error]: ${data}`);
+        const decoded = data.toString();
+        console.error(`[Pygame STDERR]: ${decoded}`);
+        event.sender.send('pygame-log', decoded);
+      });
+
+      pygameProcess.on('error', (err: any) => {
+        console.error('Failed to start Pygame process:', err);
+        event.sender.send('pygame-log', `Error: ${err.message}\n`);
       });
 
       pygameProcess.on('close', (code: any) => {
-        console.log(`Pygame process exited with code ${code}`);
+        console.log(`Pygame process closed with code ${code}`);
+        event.sender.send('pygame-close', code);
         pygameProcess = null;
-        // Optionally notify renderer that it stopped
       });
 
       return { success: true };

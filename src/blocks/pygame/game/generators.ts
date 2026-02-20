@@ -15,38 +15,51 @@ export default function defineGenerators(pythonGenerator: any) {
         return code;
     };
 
+    const ensureTuple = (val: string) => {
+        const trimmed = val.trim();
+        if (trimmed.includes(',') && !trimmed.startsWith('(')) {
+            return '(' + trimmed + ')';
+        }
+        return trimmed;
+    };
+
     // --- Screen ---
     pythonGenerator.forBlock['pgz_screen_fill'] = function (block: any) {
-        var value_color = pythonGenerator.valueToCode(block, 'COLOR', pythonGenerator.ORDER_ATOMIC) || '(0, 0, 0)';
-        var code = 'screen.fill(' + value_color + ')\n';
-        return code;
+        const order = pythonGenerator.ORDER_ATOMIC || 0;
+        let value_color = pythonGenerator.valueToCode(block, 'COLOR', order) || '(0, 0, 0)';
+        value_color = ensureTuple(value_color);
+        return 'screen.fill(' + value_color + ')\n';
     };
 
     pythonGenerator.forBlock['pgz_screen_draw_text'] = function (block: any) {
-        var text = pythonGenerator.valueToCode(block, 'TEXT', pythonGenerator.ORDER_ATOMIC) || "''";
-        var pos = pythonGenerator.valueToCode(block, 'POS', pythonGenerator.ORDER_ATOMIC) || '(0, 0)';
-        var code = 'screen.draw.text(' + text + ', pos=' + pos + ')\n';
-        return code;
+        const order = pythonGenerator.ORDER_ATOMIC || 0;
+        let text = pythonGenerator.valueToCode(block, 'TEXT', order) || "''";
+        let pos = pythonGenerator.valueToCode(block, 'POS', order) || '(0, 0)';
+        pos = ensureTuple(pos);
+        return 'screen.draw.text(' + text + ', pos=' + pos + ')\n';
     };
 
     // --- Actor ---
     pythonGenerator.forBlock['pgz_actor'] = function (block: any) {
+        const order = pythonGenerator.ORDER_ATOMIC || 0;
         var image = block.getFieldValue('IMAGE');
         var code = 'Actor(\'' + image + '\')';
-        return [code, pythonGenerator.ORDER_ATOMIC];
+        return [code, order];
     };
 
     pythonGenerator.forBlock['pgz_actor_draw'] = function (block: any) {
-        var actor = pythonGenerator.valueToCode(block, 'ACTOR', pythonGenerator.ORDER_ATOMIC) || 'actor';
+        const order = pythonGenerator.ORDER_ATOMIC || 0;
+        var actor = pythonGenerator.valueToCode(block, 'ACTOR', order) || 'actor';
         var code = actor + '.draw()\n';
         return code;
     };
 
     pythonGenerator.forBlock['pgz_actor_pos'] = function (block: any) {
-        var actor = pythonGenerator.valueToCode(block, 'ACTOR', pythonGenerator.ORDER_ATOMIC) || 'actor';
-        var pos = pythonGenerator.valueToCode(block, 'POS', pythonGenerator.ORDER_ATOMIC) || '(100, 100)';
-        var code = actor + '.pos = ' + pos + '\n';
-        return code;
+        const order = pythonGenerator.ORDER_ATOMIC || 0;
+        var actor = pythonGenerator.valueToCode(block, 'ACTOR', order) || 'actor';
+        let pos = pythonGenerator.valueToCode(block, 'POS', order) || '(100, 100)';
+        pos = ensureTuple(pos);
+        return actor + '.pos = ' + pos + '\n';
     };
 
     // --- Pico Controller (PC Side) ---

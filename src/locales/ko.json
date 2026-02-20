@@ -57,7 +57,8 @@
     "disconnectedFromDevice": "장치와의 연결이 끊어졌습니다",
     "android_wifi_error_guide": "Wi-Fi 연결에 실패했습니다.\n 피코에 기본 무선설정이 옳바르지 않은 경우, 연결되지 않습니다.\n\n해결 방법:\nPC에서 '기본 라이브러리 설치와 무선 설정'을 진행하여 무선설정 완료 후 다시 시도해주세요.",
     "wifi_ssid_mismatch": "현재 연결된 Wi-Fi({ssid})가 'pico-'로 시작하지 않습니다. 그래도 연결을 시도하시겠습니까?",
-    "wifi_off_guide": "Wi-Fi가 꺼져 있거나 연결되지 않았습니다. 설정에서 Wi-Fi를 켜고 Pico 네트워크에 연결해주세요. 설정 화면으로 이동하시겠습니까?"
+    "wifi_off_guide": "Wi-Fi가 꺼져 있거나 연결되지 않았습니다. 설정에서 Wi-Fi를 켜고 Pico 네트워크에 연결해주세요. 설정 화면으로 이동하시겠습니까?",
+    "pygame_usb_only": "Pygame Zero 모드에서 Pico 컨트롤러를 사용하려면 USB 유선 연결이 필요합니다."
   },
   "terminal": {
     "letsStartCoding": "🚀 자! 이제 코딩을 시작해보세요~!",

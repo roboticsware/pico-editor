@@ -13,7 +13,7 @@ export const useLogStore = defineStore('log', () => {
   const addLog = (type: 'system' | 'error' | 'output', message: string) => {
     const time = new Date().toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit' });
     logs.value.push({ type, text: message, time });
-    if (logs.value.length > 20) logs.value.shift(); // 아주 적은 양만 유지
+    if (logs.value.length > 200) logs.value.shift(); // Max 200 logs
   };
 
   const clearLogs = () => { logs.value = []; };

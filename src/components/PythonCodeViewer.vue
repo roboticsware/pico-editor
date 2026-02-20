@@ -195,7 +195,7 @@ watch(() => codeStore.pythonCode, (newCode) => {
 </script>
 
 <template>
-  <div class="code-viewer-container">
+  <div class="code-viewer-container selectable">
     <ion-toolbar class="panel-header">
         <ion-buttons slot="start">
           <ion-icon :icon="codeSlash" class="header-icon"></ion-icon>

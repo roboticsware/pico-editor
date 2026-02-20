@@ -66,6 +66,26 @@ export const useSerialStore = defineStore('serial', () => {
     }
   });
 
+  // Pygame Log handling
+  if ((window as any).electronAPI) {
+    (window as any).electronAPI.onPygameLog((data: string) => {
+      const logStore = useLogStore();
+      // Split by newline and add each non-empty line
+      const lines = data.split(/\r?\n/);
+      lines.forEach(line => {
+        if (line.trim()) {
+          logStore.addLog('output', line);
+        }
+      });
+    });
+
+    (window as any).electronAPI.onPygameClose((code: number) => {
+      const logStore = useLogStore();
+      logStore.addLog('system', `Pygame process exited with code ${code}`);
+      isRunning.value = false;
+    });
+  }
+
   serial.setLogListener((data: string) => {
     if (process.env.NODE_ENV === 'development') {
       console.log('[Raw]:', data);

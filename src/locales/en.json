@@ -8,7 +8,10 @@
     "dontShowAgain": "Don't show again",
     "close": "Close",
     "progress": "In progress...",
-    "coding_mode": "Coding Mode"
+    "coding_mode": "Coding Mode",
+    "copy": "Copy",
+    "clear": "Clear",
+    "copied": "Copied to clipboard!"
   },
   "navbar": {
     "lang": "Select Language",

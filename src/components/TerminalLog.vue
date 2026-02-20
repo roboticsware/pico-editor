@@ -2,10 +2,8 @@
 import { ref, watch, nextTick, onMounted } from 'vue';
 import { useLogStore } from '../stores/logStore';
 import i18n from '@/i18n';
-import { 
-  IonToolbar, IonButtons, IonIcon 
-} from '@ionic/vue';
-import { terminal } from 'ionicons/icons';
+import { IonToolbar, IonButtons, IonIcon, IonButton, toastController } from '@ionic/vue';
+import { terminal, copyOutline, trashOutline } from 'ionicons/icons';
 
 const logStore = useLogStore();
 const scrollBox = ref<HTMLElement | null>(null);
@@ -20,14 +18,44 @@ onMounted(() => {
   // 컴포넌트가 뜨자마자 로그를 하나 생성해서 창을 채워봅니다.
   logStore.addLog('system', i18n.global.t('terminal.letsStartCoding'));
 });
+
+const clearLogs = () => {
+  logStore.logs = [];
+};
+
+const copyToClipboard = async () => {
+  const allText = logStore.logs.map(log => `[${log.time}] ${log.text}`).join('\n');
+  if (!allText) return;
+
+  try {
+    await navigator.clipboard.writeText(allText);
+    const toast = await toastController.create({
+      message: i18n.global.t('common.copied'),
+      duration: 2000,
+      position: 'bottom',
+      color: 'success'
+    });
+    await toast.present();
+  } catch (err) {
+    console.error('Failed to copy: ', err);
+  }
+};
 </script>
 
 <template>
-  <div class="terminal-wrapper">
+  <div class="terminal-wrapper selectable">
     <ion-toolbar class="panel-header">
         <ion-buttons slot="start">
             <ion-icon :icon="terminal" class="header-icon"></ion-icon>
             <span class="header-title">TERMINAL OUTPUT</span>
+        </ion-buttons>
+        <ion-buttons slot="end">
+            <ion-button fill="clear" @click="copyToClipboard" class="header-btn" :title="$t('common.copy')">
+                <ion-icon slot="icon-only" :icon="copyOutline"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" @click="clearLogs" class="header-btn" :title="$t('common.clear')">
+                <ion-icon slot="icon-only" :icon="trashOutline"></ion-icon>
+            </ion-button>
         </ion-buttons>
     </ion-toolbar>
 
@@ -61,6 +89,22 @@ onMounted(() => {
   letter-spacing: 0.1em;
   color: var(--terminal-header-text);
   text-transform: uppercase;
+}
+
+.header-btn {
+  --color: var(--terminal-header-text);
+  --padding-start: 4px;
+  --padding-end: 4px;
+  margin: 0 4px;
+  opacity: 0.7;
+}
+
+.header-btn:hover {
+  opacity: 1;
+}
+
+.header-btn ion-icon {
+  font-size: 16px;
 }
 
 .terminal-wrapper {

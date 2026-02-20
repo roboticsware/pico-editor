@@ -99,4 +99,10 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Allow text selection in specific areas */
+.selectable {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
 </style>
